@@ -40,7 +40,7 @@ You will need to set this data in the constructor, as shown in the [examples](sr
 
 See the following Methods pages for detailed information on SnAPI methods:
 
-* [Account Methods](src/doc/methods/accountmethods.md)
+* [Account Methods](https://github.com/vikingfuneral/SC-API/wiki/Account-Methods)
 
 
 ## Examples
