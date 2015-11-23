@@ -1,36 +1,73 @@
-#Welcome to the SnAPI Chat wiki!
+Welcome to SnAPI!
 
-![snapwiki](http://cl.ly/image/3v2i0C1f2Q3Z/1431454520.png)
+# SC API [![Latest Stable Version](https://poser.pugx.org/mgp25/snapapi/v/stable)](https://packagist.org/packages/mgp25/snapapi) [![Total Downloads](https://poser.pugx.org/mgp25/snapapi/downloads)](https://packagist.org/packages/mgp25/snapapi) [![License](https://poser.pugx.org/mgp25/snapapi/license)](https://packagist.org/packages/mgp25/snapapi) ![CasperStatus](https://www.mgp25.com/cstatus/status.svg)
 
-Do you have a question? See if it's answered in the [FAQ!](https://github.com/mgp25/Snap-API/wiki/Frequently-asked-questions)
+**Please see the [wiki](https://github.com/mgp25/SC-API/wiki)** and previous issues before opening a new one; your issue may already be answered.
 
-## Quick Navigation
+## Table of Contents
 
-| **Snapchat Legal** | **Setup Guide** | **API Documentation** | **Snapchat updates** |
-| ------------- | ------------- | ------------- | ------------- |
-| ![legal](https://github.com/snowplow/snowplow/wiki/images/help.png)| ![setup]https://github.com/snowplow/snowplow/wiki/images/tools.png) | ![technical](https://github.com/snowplow/snowplow/wiki/images/database.png) | ![commit](https://github.com/snowplow/snowplow/wiki/images/users.png)
-|  [Snapchat legal](https://www.snapchat.com/terms)  | [Dependencies](https://github.com/mgp25/SnAPI-Chat/wiki/Dependencies) | [Technical info.]() |[Updates log](https://github.com/mgp25/SC-API/wiki/Updates) |
-| Snapchat Legal. Contains all terms and conditions. | All the things you need to make Snapchat works | Detailed technical documentation about how Snapchat works. | Detailed information about code modifications and Snapchat updates
+* [Installation](readme##Installation)
+* [Methods](readme##Methods)
+* [Examples](readme##Examples)
 
-* **[SnAPI Documentation](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation)**
-  * **[Getting started](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#getting-started)**
-    * [Get Casper API Token](https://github.com/mgp25/SC-API/wiki/Snap-API-Documentation#get-casper-api-token)
-    * [Account registration](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#account-registration)
-    * [Logging in](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#logging-in)
-    * [Setting a Gmail account](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#setting-a-gmail-account)
-    * [Sending Snaps](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#sending-snaps)
-    * [Sending a message](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#sending-a-message)
-    * [Setting a story](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#setting-a-story)
-    * [Getting your friends stories](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#getting-your-friend-list)
-    * [Getting snaps](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#getting-snaps)
-    * [Getting Friends Stories](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#getting-friends-stories)
-    * [Adding / Deleting a friend](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#adding--deleting-a-friend)
-    * [Find friends](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#find-friends)
-  * **[Events / Analytics](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#events--analytics)**
-    * [Open App event](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#open-app)
-    * [Close App event](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#close-app)
-  * **[Other settings](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#other-settings)**
-    * [Setting a proxy](https://github.com/mgp25/SnAPI-Chat/wiki/Snap-API-Documentation#setting-a-proxy)
-  * **[Technical info.]()**
-    * [Using proxy to capture data](https://github.com/mgp25/SnAPI-Chat/wiki/How-to-use-proxy)
-    * [API v2 Research](https://github.com/mgp25/SnAPI-Chat/wiki/API-v2-Research)
+----------
+
+## Installation
+
+Use the following command for installation:
+
+```sh
+composer require mgp25/snapapi
+```
+
+## Get a Casper API Key
+
+You must get a Casper API key to make SnAPI work.
+
+Go to the [Casper Client page](https://clients.casper.io/login.php) and create an account.
+
+Once you've created an account, go to `Projects` and create a new project.
+
+![projects](http://s2.postimg.org/r7olutpah/projects.png)
+
+You'll now have your project with your API Key and API Secret.
+
+![api](http://s2.postimg.org/vi39qeudl/api.png)
+
+You will need to set this data in the constructor, as shown in the [examples](src/examples).
+
+## Methods
+
+See the following Methods pages for detailed information on SnAPI methods:
+
+* [Account Methods](src/doc/methods/accountmethods.md)
+
+
+## Examples
+
+See Examples for examples of [basic user functions](src/examples/exampleFunctional.php), [account registration](src/examples/registerTool.php), and [phone verification](src/examples/verifyPhone.php).
+
+### Special thanks
+
+- [teknogeek](https://github.com/teknogeek)
+- [liamcottle](https://github.com/liamcottle) (creator of [Casper](https://casper.io/))
+- [JorgenPhi](https://github.com/JorgenPhi)
+- [hako](https://github.com/hako)
+- [0xTryCatch](https://github.com/0xTryCatch)
+- [kyleboyer](https://github.com/kyleboyer)
+
+Based on [JorgenPhi](https://github.com/JorgenPhi/php-snapchat) code.
+
+[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/mgp25/SC-API)
+
+Do you like this project? Support it by donating
+
+- ![Paypal](https://raw.githubusercontent.com/reek/anti-adblock-killer/gh-pages/images/paypal.png) Paypal: [Donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=QZY4JX3P7278Y)
+- ![btc](https://camo.githubusercontent.com/4bc31b03fc4026aa2f14e09c25c09b81e06d5e71/687474703a2f2f7777772e6d6f6e747265616c626974636f696e2e636f6d2f696d672f66617669636f6e2e69636f) Bitcoin: 15NejBDahfe1eLAPSJh4iMfYLHYuKDrwJ2
+
+## License
+MIT
+
+## Legal
+
+This code is in no way affiliated with, authorized, maintained, sponsored or endorsed by Snapchat or any of its affiliates or subsidiaries. This is an independent and unofficial API. Use at your own risk.
