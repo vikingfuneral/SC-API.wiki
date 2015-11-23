@@ -8,7 +8,7 @@ Do you have a question? See if it's answered in the [FAQ!](https://github.com/mg
 
 | **Snapchat Legal** | **Setup Guide** | **API Documentation** | **Snapchat updates** |
 | ------------- | ------------- | ------------- | ------------- |
-| ![legal](https://github.com/snowplow/snowplow/wiki/images/help.png)| ![setup](https://github.com/vikingfuneral/SC-API/wiki/Snap-API-Documentation) | ![technical](https://github.com/snowplow/snowplow/wiki/images/database.png) | ![commit](https://github.com/snowplow/snowplow/wiki/images/users.png)
+| ![legal](https://github.com/snowplow/snowplow/wiki/images/help.png)| ![setup]https://github.com/snowplow/snowplow/wiki/images/tools.png) | ![technical](https://github.com/snowplow/snowplow/wiki/images/database.png) | ![commit](https://github.com/snowplow/snowplow/wiki/images/users.png)
 |  [Snapchat legal](https://www.snapchat.com/terms)  | [Dependencies](https://github.com/mgp25/SnAPI-Chat/wiki/Dependencies) | [Technical info.]() |[Updates log](https://github.com/mgp25/SC-API/wiki/Updates) |
 | Snapchat Legal. Contains all terms and conditions. | All the things you need to make Snapchat works | Detailed technical documentation about how Snapchat works. | Detailed information about code modifications and Snapchat updates
 
