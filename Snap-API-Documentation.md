@@ -1,198 +1,73 @@
-# Getting Started
-## Get Casper API token
+Welcome to SnAPI!
 
-This will be required in order to make this API works.
+# SC API [![Latest Stable Version](https://poser.pugx.org/mgp25/snapapi/v/stable)](https://packagist.org/packages/mgp25/snapapi) [![Total Downloads](https://poser.pugx.org/mgp25/snapapi/downloads)](https://packagist.org/packages/mgp25/snapapi) [![License](https://poser.pugx.org/mgp25/snapapi/license)](https://packagist.org/packages/mgp25/snapapi) ![CasperStatus](https://www.mgp25.com/cstatus/status.svg)
 
-Go to https://clients.casper.io/login.php and create an account. Once you have created an account go to "Projects" and create a new project.
+**Please see the [wiki](https://github.com/mgp25/SC-API/wiki)** and previous issues before opening a new one; your issue may already be answered.
+
+## Table of Contents
+
+* [Installation](readme##Installation)
+* [Methods](readme##Methods)
+* [Examples](readme##Examples)
+
+----------
+
+## Installation
+
+Use the following command for installation:
+
+```sh
+composer require mgp25/snapapi
+```
+
+## Get a Casper API Key
+
+You must get a Casper API key to make SnAPI work.
+
+Go to the [Casper Client page](https://clients.casper.io/login.php) and create an account.
+
+Once you've created an account, go to `Projects` and create a new project.
 
 ![projects](http://s2.postimg.org/r7olutpah/projects.png)
 
-Now you will have your project with your API Key and API Secret.
+You'll now have your project with your API Key and API Secret.
 
 ![api](http://s2.postimg.org/vi39qeudl/api.png)
 
-You will need to set this data in the constructor.
+You will need to set this data in the constructor, as shown in the [examples](src/examples).
 
-## Account registration
+## Methods
 
-Use `registerTool.php` https://github.com/mgp25/Snap-API/blob/master/examples/registerTool.php
+See the following Methods pages for detailed information on SnAPI methods:
 
-**Note:** This is a CLI tool, not for webservers.
-
-It will ask you for the account data:
-```
-Username: SnapTest
-
-Password: thisIsMyPassword
-
-Email: snaptest@myemail.com
-
-Birthday (yyyy-mm-dd): 1970-01-01
-```
-You should have a file called 'SnapTest1427058809780.zip' in your snap api folder, unzip it.
-You will have 9 images (image0.png, image1.png ...).
-
-I have my 9 images:
-
-![captcha](https://s3.amazonaws.com/f.cl.ly/items/0Z272A302u263l091m1u/rsz_untitled-1.jpg)
-
-Image with ghost = 1
-Image without ghost = 0
-
-So my result is: 111000000
-
-```
-Result: 111000000
-
-REQUEST TO: https://feelinsonice-hrd.appspot.com/bq/solve_captcha
-
-Sent Request info: POST /bq/solve_captcha HTTP/1.1
-User-Agent: Snapchat/9.2.0.0 (A0001; Android 4.4.4#5229c4ef56#19; gzip)
-Host: feelinsonice-hrd.appspot.com
-Accept: */*
-Accept-Language: en;q=1
-Accept-Locale: en
-Content-Length: 185
-Content-Type: application/x-www-form-urlencoded
+* [Account Methods](src/doc/methods/accountmethods.md)
 
 
-DATA: username=SnapTest&timestamp=1427058852343&captcha_id=SnapTest%7E1427058809780&captcha_solution=111000000&req_token=b134a4f8e7f0cc00bd922dc4e08e4b25a7caffb3ff9d985a42d3317a7b260615
-RESULT:
+## Examples
 
-Account successfully created
+See Examples for examples of [basic user functions](src/examples/exampleFunctional.php), [account registration](src/examples/registerTool.php), and [phone verification](src/examples/verifyPhone.php).
 
-Username: SnapTest
-Password: thisIsMyPassword
-Email: snaptest@myemail.com
-```
+### Special thanks
 
-If there is any error while registering your account, it will appear this:
+- [teknogeek](https://github.com/teknogeek)
+- [liamcottle](https://github.com/liamcottle) (creator of [Casper](https://casper.io/))
+- [JorgenPhi](https://github.com/JorgenPhi)
+- [hako](https://github.com/hako)
+- [0xTryCatch](https://github.com/0xTryCatch)
+- [kyleboyer](https://github.com/kyleboyer)
 
-```
-There was an error registering your account
-Error code: 401
-```
+Based on [JorgenPhi](https://github.com/JorgenPhi/php-snapchat) code.
 
-**Error 401:** UNAUTHORIZED
+[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/mgp25/SC-API)
 
-**Error 403:** FORBIDDEN
+Do you like this project? Support it by donating
 
-## Logging in
+- ![Paypal](https://raw.githubusercontent.com/reek/anti-adblock-killer/gh-pages/images/paypal.png) Paypal: [Donate](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=QZY4JX3P7278Y)
+- ![btc](https://camo.githubusercontent.com/4bc31b03fc4026aa2f14e09c25c09b81e06d5e71/687474703a2f2f7777772e6d6f6e747265616c626974636f696e2e636f6d2f696d672f66617669636f6e2e69636f) Bitcoin: 15NejBDahfe1eLAPSJh4iMfYLHYuKDrwJ2
 
-```php
-$username = ""; // Your snapchat username
-$password = ""; // Your snapchat password
-$gEmail   = ""; // Gmail account
-$gPasswd  = ""; // Gmail account password
-$debug = false; // Set this to true if you want to see all outgoing requests and responses from server
+## License
+MIT
 
-$snapchat = new Snapchat($username, $gEmail, $gPasswd, $debug);
+## Legal
 
-//Login to Snapchat with your username and password
-$snapchat->login($password);
-```
-
-## Sending Snaps
-
-```php
-$imagePath = ""; // URL or local path to a media file (image or video)
-$sendTo = array(); // Single or multiple recipients
-
-// Send snap adding text to your image and 10 seconds
-$snapchat->send($imagePath, $sendTo, "this is a test :D", 10);
-```
-
-## Sending a message
-
-```php
-$message = 'Hello from Snap-API';
-$to = 'username';
-
-$snapchat->sendMessage($to, $msg);
-```
-
-## Setting a story
-
-Remember that videos **must** be less or equal 10 seconds duration.
-
-```php
-$imagePath = ""; // URL or local path to a media file (image or video)
-$snapchat->setStory($imagePath);
-```
-
-You can also set a text to the image story.
-
-```php
-$snapchat->setStory($imagePath, $time, $text);
-```
-
-## Getting your friend list
-
-```php
-$friends = $snapchat->getFriends();
-```
-
-## Getting Snaps
-
-```php
-// Get snaps data
-$snapchat->getSnaps();
-
-// Automatically downloads Snaps and store it in 'snaps' folder
-$snapchat->getSnaps(true);
-```
-
-## Getting Friends Stories
-
-```php
-// Get stories data
-$snapchat->getFriendStories();
-
-// Automatically downloads Snaps and store it in 'stories' folder
-$snapchat->getFriendStories(true);
-```
-
-## Adding / Deleting a friend
-
-```php
-$snapchat->addFriend($username);
-```
-
-```php
-$snapchat->deleteFriend($username);
-```
-
-## Find friends
-
-```php
-$friends = array(
-    "Snap API" => "123456789"
-);
-$snapchat->findFriends($friends);
-```
-
-# Events / Analytics
-
-## Open App
-
-When you have the `auth-<username>.dat` you can call `openAppEvent()`
-```php
-$snapchat->openAppEvent();
-```
-
-## Close App
-
-If you are not logging out, you should send close app event:
-```php
-$snapchat->closeAppEvent();
-```
-
-# Other settings
-
-## Setting a proxy
-
-You can set an http proxy by doing this:
-```php
-$myProxy = "http://myproxy.com:8080";
-$snapchat->setProxyServer($myProxy);
-```
+This code is in no way affiliated with, authorized, maintained, sponsored or endorsed by Snapchat or any of its affiliates or subsidiaries. This is an independent and unofficial API. Use at your own risk.
